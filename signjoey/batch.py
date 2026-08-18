@@ -125,6 +125,11 @@ class Batch:
             self.txt = self.txt.cuda()
             self.txt_mask = self.txt_mask.cuda()
             self.txt_input = self.txt_input.cuda()
+            self.txt_lengths = self.txt_lengths.cuda()
+
+        if self.gls is not None:
+            self.gls = self.gls.cuda()
+            self.gls_lengths = self.gls_lengths.cuda()
 
     def sort_by_sgn_lengths(self):
         """
